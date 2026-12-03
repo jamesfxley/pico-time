@@ -48,14 +48,14 @@ pico_family_propagate_install(PICO_TIME PICO_UTIL)
 # Both host and firmware NTP modules return pico_util::Result.
 pico_family_dependency(pico_util
     REPOSITORY https://github.com/jamesfxley/pico-util.git
-    REVISION 870e68b33012c9052d3336be4ad9abd58d44d4d1)
+    REVISION 27194947f8f85a0867742b20e263ea5b15170eaf)
 pico_family_make_available(pico_util)
 
 # The portable modules do not depend on the logger.
 if(PICO_TIME_BUILD_FIRMWARE)
     pico_family_dependency(pico_logging
         REPOSITORY https://github.com/jamesfxley/pico-logging.git
-        REVISION 724f4555863d60fb68b1ddff944c0ce89398c16a)
+        REVISION 4fab1e36f1236eb08303f6a40cb7843dcaf9e089)
     pico_family_make_available(pico_logging)
 endif()
 
