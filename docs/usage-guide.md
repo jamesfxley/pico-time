@@ -55,7 +55,7 @@ if (const auto synced = pico_time::synchronize_ntp(); !synced.ok()) {
 timeout, with one-second delays between them. A rejected reply ends the call
 without a further exchange. If all three attempts time out,
 the call blocks for about three timeouts plus two seconds. The default timeout
-is ten seconds. The call returns `pico_util::Result<void, NtpError>` and
+is ten seconds. The call returns `emb_util::Result<void, NtpError>` and
 succeeds immediately if the clock is already set. Invalid timeouts and slot
 exhaustion return without network traffic. `retryable()` classifies transient
 failures.
@@ -96,7 +96,7 @@ An unvalidated read makes `gettimeofday()` return -1 with `errno` set to
 
 `apply_wall_clock_time(seconds, microseconds)` applies a Unix epoch time
 obtained from an RTC module or another server. It returns
-`pico_util::Result<void, WallClockError>`:
+`emb_util::Result<void, WallClockError>`:
 
 <!-- example: firmware/guide_apply_time -->
 ```cpp

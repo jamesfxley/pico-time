@@ -43,19 +43,19 @@ house_cxx_declare_install_option(PICO_TIME AVAILABLE ${PICO_TIME_BUILD_FIRMWARE}
 # Install settings propagate before dependency configuration. Exported
 # static libraries must have their dependencies in an export set too.
 pico_family_propagate_install(PICO_TIME PICO_LOGGING)
-pico_family_propagate_install(PICO_TIME PICO_UTIL)
+pico_family_propagate_install(PICO_TIME EMB_UTIL)
 
-# Both host and firmware NTP modules return pico_util::Result.
-pico_family_dependency(pico_util
-    REPOSITORY https://github.com/jamesfxley/pico-util.git
-    REVISION 27194947f8f85a0867742b20e263ea5b15170eaf)
-pico_family_make_available(pico_util)
+# Both host and firmware NTP modules return emb_util::Result.
+pico_family_dependency(emb_util
+    REPOSITORY https://github.com/jamesfxley/emb-util.git
+    REVISION 196bd9863c59d186e8c004070183df3ba548b642)
+pico_family_make_available(emb_util)
 
 # The portable modules do not depend on the logger.
 if(PICO_TIME_BUILD_FIRMWARE)
     pico_family_dependency(pico_logging
         REPOSITORY https://github.com/jamesfxley/pico-logging.git
-        REVISION 4fab1e36f1236eb08303f6a40cb7843dcaf9e089)
+        REVISION 4d5fea8b0a42ed544523aca4c5a69b89493f7934)
     pico_family_make_available(pico_logging)
 endif()
 
@@ -118,6 +118,6 @@ if(PICO_TIME_ENABLE_INSTALL)
         CONFIG_SNIPPET "${PICO_TIME_SDK_CONFIG}"
         NAMESPACE pico_time
         TARGETS ${PICO_TIME_EXPORT_TARGETS}
-        DEPENDS pico_logging pico_util
+        DEPENDS pico_logging emb_util
     )
 endif()

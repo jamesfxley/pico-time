@@ -16,7 +16,7 @@ target_include_directories(pico_time_core_tests PRIVATE
 target_link_libraries(pico_time_core_tests PRIVATE pico_time::ntp)
 
 # Direct users of private wall_clock.hpp also need its Published dependency.
-target_link_libraries(pico_time_core_tests PRIVATE pico_util::core)
+target_link_libraries(pico_time_core_tests PRIVATE emb_util::core)
 
 # Host tests compare the header version to CMake's version.
 house_cxx_version_definitions(pico_time_core_tests pico_time PRIVATE)
@@ -30,8 +30,8 @@ house_cxx_add_fuzzer(pico_time_ntp_message_fuzz
 if(TARGET pico_time_ntp_message_fuzz)
     target_include_directories(pico_time_ntp_message_fuzz PRIVATE
         ${PROJECT_SOURCE_DIR}/src/core)
-    # The private wall_clock.hpp header needs pico_util::Published.
-    target_link_libraries(pico_time_ntp_message_fuzz PRIVATE pico_util::core)
+    # The private wall_clock.hpp header needs emb_util::Published.
+    target_link_libraries(pico_time_ntp_message_fuzz PRIVATE emb_util::core)
 endif()
 
 # The default probe compiles. PROBE=1 fails with the nodiscard diagnostic

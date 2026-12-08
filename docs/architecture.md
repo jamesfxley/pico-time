@@ -10,8 +10,8 @@ and wire parsing need no target services, so they can run in host tests.
 
 | Target | Sources | Needs |
 |---|---|---|
-| `pico_time::core` | `ntp_message.cpp`, `wall_clock.cpp` | `pico_util`, privately |
-| `pico_time::ntp` | `ntp_synchronizer.cpp` | `core`, `pico_util`; network access through `INtpTransport` |
+| `pico_time::core` | `ntp_message.cpp`, `wall_clock.cpp` | `emb_util`, privately |
+| `pico_time::ntp` | `ntp_synchronizer.cpp` | `core`, `emb_util`; network access through `INtpTransport` |
 | `pico_time::testing` | `fake_ntp_transport.hpp` | `ntp`; header-only |
 | `pico_time::time_sync` | `ntp_client.cpp`, `lwip_ntp_transport.cpp`, `time_keeper.cpp` | lwIP raw API, `cyw43_arch`, newlib |
 | `pico_time_lwipopts_fallback` | `lwipopts/include/lwipopts.h` | Header-only |
@@ -30,11 +30,11 @@ an invalid time. Bounding seconds keeps conversion within `int64_t` and catches
 microseconds passed as seconds. `apply_offset()` adds the offset to a monotonic
 reading and clamps a negative sum to zero.
 
-`WallClock` uses `pico_util::Published` with
+`WallClock` uses `emb_util::Published` with
 `SLOT_RING_READER_MAY_PREEMPT`. The 64-bit offset needs publication on a 32-bit
 machine. An interrupt reader could pre-empt its own writer and deadlock on a
 spinning seqlock. The slot ring instead validates reads with bounded retries.
-The pinned pico-util source owns the publication algorithm.
+The pinned emb-util source owns the publication algorithm.
 
 A 64-bit atomic would call `__atomic_load_8`, which the SDK implements with a
 global spinlock and disabled interrupts. The ring uses 32-bit lock-free

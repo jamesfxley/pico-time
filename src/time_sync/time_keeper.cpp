@@ -7,10 +7,10 @@
 
 #include <cerrno>
 #include <cstdint>
+#include <emb_util/result/result.hpp>
 #include <optional>
 #include <pico_time/ntp/ntp_error.hpp>
 #include <pico_time/time_sync/time_sync.hpp>
-#include <pico_util/result/result.hpp>
 #include <utility>
 
 #include "pico_time/pico_time.hpp"
@@ -102,7 +102,7 @@ namespace pico_time {
 
 bool is_time_synchronized() { return wall_clock().synchronized(); }
 
-pico_util::Result<void, WallClockError> apply_wall_clock_time(
+emb_util::Result<void, WallClockError> apply_wall_clock_time(
     std::uint64_t epoch_seconds, std::uint32_t epoch_microseconds) {
     // Separate checks identify which bound failed (AR-3).
     if (epoch_microseconds > MAX_MICROSECONDS) {
