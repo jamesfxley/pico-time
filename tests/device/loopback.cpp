@@ -44,9 +44,9 @@ LoopbackResult check_loopback_replies() {
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <emb_util/result/result.hpp>
 #include <pico_time/core/epoch.hpp>
 #include <pico_time/time_sync/time_sync.hpp>
-#include <pico_util/result/result.hpp>
 #include <span>
 #include <string_view>
 

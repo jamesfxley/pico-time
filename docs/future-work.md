@@ -88,3 +88,34 @@ Not breaking under `EN-06.1`: it adds a record and changes no interface.
 ### Affected repositories
 
 pico-time.
+
+## FW-4 — On-target pre-emption inside a clock store
+
+### What is absent
+
+No test on a target ensures that an interrupt reads the wall clock while a
+mainline store is in progress. FR-6's device case `irq-clock-read-survives-mainline-set`
+samples interrupt reads in windows around spaced stores and does not establish
+pre-emption inside a store. emb-util has no on-target evidence for the
+slot-ring primitive the clock publishes through either (emb-util:FW-2).
+
+### Why it is not built
+
+A case that lands an interrupt between the writer's word stores needs a timer
+interrupt aligned to the store, or an instrumented build of the primitive. The
+device suite has neither.
+
+### What would have to be true to build it
+
+A device case on the RP2350's Cortex-M33 lands interrupt reads inside
+`WallClock` stores, by a timer interrupt swept across each store or by an
+instrumented build of the primitive that holds a store open, and requires
+every such read to return a whole permitted value.
+
+### Version cost
+
+Not breaking under `EN-06.1`: it adds evidence and changes no interface.
+
+### Affected repositories
+
+pico-time; emb-util (emb-util:FW-2).

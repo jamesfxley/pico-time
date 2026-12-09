@@ -314,7 +314,7 @@ struct IrqStoreResult {
     // pico/time.h:810: a positive delay is from callback completion to the
     // next callback's start. This leaves mainline time between reads without
     // catch-up bursts. The fixed window samples around the store; it does
-    // not establish that an IRQ pre-empted the setter itself.
+    // not establish that an IRQ pre-empted the setter itself (FW-4).
     if (!add_repeating_timer_us(IRQ_DELAY_US, read_in_interrupt, &reads,
                                 &timer)) {
         return {.failure = "could not start store interrupt timer"};
@@ -343,7 +343,8 @@ struct IrqStoreResult {
 }
 
 // Statistical sampling surrounds spaced mainline stores (FR-6).
-// Preemption inside this setter is not a coverage precondition or a claim.
+// Pre-emption inside this setter is not a coverage precondition or a claim
+// (FW-4).
 [[nodiscard]] IrqResult irq_reads_survive(OffsetRange initial) {
     if (!initial.ok) {
         return irq_result(false, "initial clock offset was not applied");

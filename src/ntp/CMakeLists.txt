@@ -29,7 +29,7 @@ target_compile_features(pico_time_ntp PUBLIC cxx_std_20)
 target_link_libraries(pico_time_ntp
     PUBLIC
         pico_time::core
-        pico_util::core
+        emb_util::core
     PRIVATE
         pico_time_strict
 )

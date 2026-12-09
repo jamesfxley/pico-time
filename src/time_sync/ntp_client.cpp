@@ -4,10 +4,10 @@
 #include <chrono>
 #include <cstdint>
 #include <ctime>
+#include <emb_util/result/result.hpp>
 #include <pico_time/ntp/ntp_error.hpp>
 #include <pico_time/ntp/ntp_synchronizer.hpp>
 #include <pico_time/time_sync/time_sync.hpp>
-#include <pico_util/result/result.hpp>
 
 #include "lwip_ntp_transport.hpp"
 #include "pico_logging/logging/logging.hpp"
@@ -39,7 +39,7 @@ void log_synchronized(const SynchronizedTime& sample) {
 
 }  // namespace
 
-pico_util::Result<void, NtpError> synchronize_ntp(
+emb_util::Result<void, NtpError> synchronize_ntp(
     std::chrono::milliseconds timeout) {
     if (timeout.count() <= 0 || timeout > MAX_SYNC_TIMEOUT) {
         return NtpError::INVALID_TIMEOUT;
@@ -55,7 +55,7 @@ pico_util::Result<void, NtpError> synchronize_ntp(
     static constinit LwipNtpTransport transport{};
     static NtpSynchronizer synchronizer{transport, NTP_SERVER};
 
-    const pico_util::Result<SynchronizedTime, NtpError> result =
+    const emb_util::Result<SynchronizedTime, NtpError> result =
         synchronizer.synchronize(timeout);
     if (!result.ok()) {
         PICO_LOG_WARN << "NTP: " << describe(result.error());
@@ -63,7 +63,7 @@ pico_util::Result<void, NtpError> synchronize_ntp(
     }
 
     const SynchronizedTime sample = result.value();
-    const pico_util::Result<void, WallClockError> applied =
+    const emb_util::Result<void, WallClockError> applied =
         apply_wall_clock_time(sample.epoch_seconds, sample.epoch_microseconds);
     if (!applied.ok()) {
         PICO_LOG_ERROR << "NTP: Failed to apply system time: "

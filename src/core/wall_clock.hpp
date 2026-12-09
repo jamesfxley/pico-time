@@ -5,8 +5,8 @@
 #include <cstdint>
 #include <optional>
 
-#include "pico_util/publish/published.hpp"
-#include "pico_util/result/result.hpp"
+#include "emb_util/publish/published.hpp"
+#include "emb_util/result/result.hpp"
 
 /// \file wall_clock.hpp
 /// A wall-clock offset supplied with a monotonic counter by the caller.
@@ -27,8 +27,8 @@ inline constexpr std::uint32_t MAX_MICROSECONDS = 999999U;
                                         std::int64_t offset_us);
 
 /// Publication type for WallClock, named once for its member and SLOT_COUNT.
-using Offset = pico_util::Published<
-    std::int64_t, pico_util::PublishStrategy::SLOT_RING_READER_MAY_PREEMPT>;
+using Offset = emb_util::Published<
+    std::int64_t, emb_util::PublishStrategy::SLOT_RING_READER_MAY_PREEMPT>;
 
 /// An offset shared with interrupt readers through a slot ring.
 /// WRITER CONTRACT: one mainline writer makes at most one store per second.
@@ -44,7 +44,7 @@ class WallClock {
 
     /// Read an offset from any context without blocking.
     /// \return the offset, or EXHAUSTED if validation fails.
-    [[nodiscard]] pico_util::Result<std::int64_t, pico_util::PublishedReadError>
+    [[nodiscard]] emb_util::Result<std::int64_t, emb_util::PublishedReadError>
     load() const {
         return offset_.load();
     }

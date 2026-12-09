@@ -25,4 +25,4 @@ target_include_directories(pico_time_core
 target_compile_features(pico_time_core PUBLIC cxx_std_20)
 # Published is used only by the private wall_clock.hpp header.
 target_link_libraries(pico_time_core
-    PRIVATE pico_time_strict pico_util::core)
+    PRIVATE pico_time_strict emb_util::core)

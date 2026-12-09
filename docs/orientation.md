@@ -51,7 +51,7 @@ installed (CXX-13.1).
 
 - `src/include/pico_time/pico_time.hpp`: the umbrella and version constants.
 - `src/time_sync/include/pico_time/time_sync/time_sync.hpp`: the firmware API,
-  including epoch bounds and errors. Fallible calls return `pico_util::Result`
+  including epoch bounds and errors. Fallible calls return `emb_util::Result`
   with library-owned errors (CXX-07.1).
 - `src/core/include/pico_time/core/epoch.hpp`: the window shared by wire parsing
   and clock validation.
@@ -100,7 +100,7 @@ Shared policy is routed through the [pinned family guides](../infra/agents/AGENT
 - The firmware bootstrap declares `PLATFORM rp2350 CYW43`. A `pico_w` configure
   fails (AR-7). The RP2040 limitation is tracked separately (FW-1).
 - The [usage guide](usage-guide.md#synchronisation) covers the blocking NTP
-  call. Its `pico_util::Result<void, NtpError>` has an explicit `operator bool`.
+  call. Its `emb_util::Result<void, NtpError>` has an explicit `operator bool`.
 - Replies are validated before use (VR-1–VR-6). A zero transmit seconds field
   must be rejected before era rebasing can place it in 2036.
 - No lwIP callback may log. The [architecture](architecture.md#the-ntp-exchange)

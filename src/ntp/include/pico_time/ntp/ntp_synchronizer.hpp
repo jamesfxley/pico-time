@@ -5,9 +5,9 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <emb_util/result/result.hpp>
 #include <pico_time/ntp/ntp_error.hpp>
 #include <pico_time/ntp/ntp_transport.hpp>
-#include <pico_util/result/result.hpp>
 #include <span>
 
 /// \file ntp_synchronizer.hpp
@@ -44,7 +44,7 @@ class NtpSynchronizer {
     /// call ends at the first error that retryable() classes as not retryable.
     /// \return the time or last error. NO_ATTEMPT_SLOT returns immediately
     /// (AR-6).
-    [[nodiscard]] pico_util::Result<SynchronizedTime, NtpError> synchronize(
+    [[nodiscard]] emb_util::Result<SynchronizedTime, NtpError> synchronize(
         std::chrono::milliseconds timeout);
 
     /// The number of held slots, including those awaiting abandoned lookups.

@@ -5,10 +5,10 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <emb_util/result/result.hpp>
 #include <pico_time/ntp/ntp_error.hpp>
 #include <pico_time/ntp/ntp_synchronizer.hpp>
 #include <pico_time/ntp/ntp_transport.hpp>
-#include <pico_util/result/result.hpp>
 #include <span>
 
 #include "ntp_message.hpp"
@@ -227,7 +227,7 @@ NtpError NtpSynchronizer::run_attempt(Slot& slot,
     return error;
 }
 
-pico_util::Result<SynchronizedTime, NtpError> NtpSynchronizer::synchronize(
+emb_util::Result<SynchronizedTime, NtpError> NtpSynchronizer::synchronize(
     std::chrono::milliseconds timeout) {
     if (timeout.count() <= 0) {
         return NtpError::INVALID_TIMEOUT;
