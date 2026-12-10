@@ -129,4 +129,4 @@ Concurrent writers are not detected and can produce a torn value reported as
 valid (FR-6).
 
 `REVISION` takes the full commit ID of the release tag.
-`git rev-parse v0.2.0^{commit}` prints it.
+`git rev-parse v0.3.0^{commit}` prints it.

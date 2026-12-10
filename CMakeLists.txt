@@ -5,7 +5,7 @@ include(cmake/pico_family_bootstrap.cmake)
 # CYW43 supplies the radio. pico-logging requires RP2350 (AR-7).
 pico_family_bootstrap(PICO_TIME PLATFORM rp2350 CYW43)
 
-project(pico_time VERSION 0.2.0 LANGUAGES C CXX ASM)
+project(pico_time VERSION 0.3.0 LANGUAGES C CXX ASM)
 
 house_cxx_common_settings(${PICO_TIME_BUILD_FIRMWARE})
 pico_family_init_sdk(${PICO_TIME_BUILD_FIRMWARE})
@@ -55,7 +55,7 @@ pico_family_make_available(emb_util)
 if(PICO_TIME_BUILD_FIRMWARE)
     pico_family_dependency(pico_logging
         REPOSITORY https://github.com/jamesfxley/pico-logging.git
-        REVISION 4d5fea8b0a42ed544523aca4c5a69b89493f7934)
+        REVISION 19cd71de9a07ed4262ec4a686ecc522ffeb7be95)
     pico_family_make_available(pico_logging)
 endif()
 
