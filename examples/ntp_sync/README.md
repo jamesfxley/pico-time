@@ -2,8 +2,8 @@
 
 This image exercises the SDK clock, radio and newlib hooks. The
 [specification](../../docs/technical-specification.md) owns the guarantees.
-[Pending device evidence](#pending-device-evidence) describes the missing run
-records.
+[The run record](run-record.md) holds the NR-4 run.
+[Pending device evidence](#pending-device-evidence) describes what is missing.
 
 ## Building and flashing
 
@@ -40,7 +40,7 @@ occurs at boot; attaching afterwards can miss it.
 |---|---|
 | Pre-sync clock | `pre-sync: epoch=<small>` reports time since boot |
 | Monotonic reads | `post-sync` and `after 3s` differ by exactly 3 with no backward step |
-| Repeat call | The second `synchronize_ntp()` succeeds immediately, with no DNS or NTP log lines between |
+| Repeat call | The second `synchronize_ntp()` succeeds immediately, with no `NTP: Synchronized` line after the first |
 
 The specification assigns the pre-sync clock and monotonic-read rows to
 `tests/device/`.
@@ -66,6 +66,6 @@ available after early failure.
 
 ## Pending device evidence
 
-The missing example run and the separate duration and packet-capture evidence
-are owned by [future work](../../docs/future-work.md).
+The duration and packet-capture evidence for NR-4 is owned by
+[future work](../../docs/future-work.md) (FW-2).
 Capture must be armed before flashing.

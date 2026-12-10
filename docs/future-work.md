@@ -60,34 +60,10 @@ Not breaking under `EN-06.1`: it adds evidence and changes no interface.
 
 pico-time.
 
-## FW-3 — NR-4 device run on this release
+## FW-3 — Built
 
-### What is absent
-
-No run record of `examples/ntp_sync/` on a board is committed for NR-4's
-functional criterion (a second call succeeds immediately). The specification
-names a device run as its establishing evidence. FR-2 and FR-7 are established
-by the device tests in `tests/device/`. FW-2 covers NR-4's direct duration and
-packet capture.
-
-### Why it is not built
-
-The run needs a board, a Wi-Fi network and a flashing session, and its
-capture must be armed before the flash. None has been recorded against this
-release.
-
-### What would have to be true to build it
-
-A committed device run record shows the outcome of the second call to
-`synchronize_ntp()` in `pico_time_ntp_sync`.
-
-### Version cost
-
-Not breaking under `EN-06.1`: it adds a record and changes no interface.
-
-### Affected repositories
-
-pico-time.
+The 0.3.0 device run for NR-4 is recorded in
+`examples/ntp_sync/run-record.md`.
 
 ## FW-4 — On-target pre-emption inside a clock store
 
