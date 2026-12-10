@@ -113,8 +113,8 @@ int main() {
     }
     log_wall_clock("post-sync");
 
-    // With the clock set, this call must succeed immediately and log no DNS or
-    // NTP activity (NR-4).
+    // With the clock set, this call must return ok at once through the early
+    // return, so it prints no completion line (NR-4).
     PICO_LOG_INFO << "Re-synchronizing (expect an immediate ok, no traffic)";
     const auto again = pico_time::synchronize_ntp();
     PICO_LOG_INFO << "second synchronize_ntp() ok=" << again.ok();

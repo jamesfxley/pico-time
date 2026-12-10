@@ -281,7 +281,7 @@ none of them is ours to change.
 | NR-1 | `ntp_message_test.cpp` `NtpMessage.BuildsAClientRequestCarryingTheNonce` | First byte is 0x1B |
 | NR-2 | `ntp_message_test.cpp` `NtpMessage.BuildsAClientRequestCarryingTheNonce`; `ntp_synchronizer_test.cpp` `NtpSynchronizer.GivesEachAttemptItsOwnNonce` | The nonce occupies bytes 40–47 big-endian, and a fresh one is drawn for each attempt. That the request sent carries the attempt's own nonce is review-only, of `ntp_synchronizer.cpp` |
 | NR-3 | `ntp_synchronizer_test.cpp` `TriesEveryAttemptBeforeGivingUp`, `WaitsBetweenAttemptsButNotAfterTheLast`, `ARefusedReplyReportsWhyRatherThanTimingOut`, `ARejectionEndsTheCallWithoutASecondAttempt`, `ARejectionAfterATimeoutEndsTheCall`, `EveryRejectedReplyEndsTheCallAfterOneSend` | An unreachable server is retried `MAX_REQUEST_ATTEMPTS` times with `MAX_REQUEST_ATTEMPTS - 1` waits between them and none after the last. A reply rejected with any `REJECTED_*` code reachable from a scripted reply ends the call with that code, with no further send, no further `RETRY_DELAY` wait and no slot held, whether it answers attempt 1 or a later attempt. The retry structure is transport-independent. No device run is kept for it |
-| NR-4 | Device run | A second call returns without a DNS query. The run on this release is pending (FW-3). Direct duration and packet capture are absent (FW-2) |
+| NR-4 | Device run (`examples/ntp_sync/run-record.md`); review of `ntp_client.cpp` | The second call returns ok without the completion line, so it took the early return for a synchronised clock. That the early return precedes any DNS query or send is review-only: the library logs neither. Direct duration and packet capture are absent (FW-2) |
 | NR-5 | `ntp_message_test.cpp` `NtpMessage.RefusesEveryEra1FieldWhileTheWindowPredatesTheRollover`, `.AcceptsATimestampExactlyAtThePlausibilityFloor`, `.AcceptsTheSecondBelowThePlausibilityCeiling` | Both sides of the era boundary are rejected under this window; both edges of the window are accepted through era 0 |
 | NR-6 | `ntp_message_test.cpp` `NtpMessage.ConvertsTheFractionExactly`; `arm-none-eabi-nm -u` over this library's objects | The conversion table holds at 0, ¼, ½, ¾ and full scale; no `__aeabi_[df]` symbol is referenced |
 | VR-1 | `ntp_message_test.cpp` `NtpMessage.RejectsAnythingButAServerReply` | Modes 0, 3 and 5 are rejected with `MODE` |
@@ -318,7 +318,8 @@ with the missing option; it cannot establish loopback evidence. Loopback needs
 no Wi-Fi join and does not cover the Wi-Fi path. Wi-Fi validation uses
 `examples/ntp_sync/`. Both tiers require hardware; a firmware build does not
 establish a device pass (`EN-06.6`).
-Device evidence is recorded in the pull request (FW-3). A row that names a
+Device-test evidence is recorded in the pull request; the NR-4 example run
+is recorded in `examples/ntp_sync/run-record.md`. A row that names a
 review states a structural property, in host or firmware code, that no test
 checks; it is checked by the pinned source review guide
 (`infra/house/guides/review/source.md`).
