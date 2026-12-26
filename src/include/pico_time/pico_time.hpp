@@ -5,7 +5,7 @@
 /// The firmware API and version constants.
 
 // The umbrella re-exports the public surface.
-#include <pico_time/time_sync/time_sync.hpp>  // IWYU pragma: export
+#include "pico_time/time_sync/time_sync.hpp"  // IWYU pragma: export
 
 namespace pico_time {
 

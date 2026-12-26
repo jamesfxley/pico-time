@@ -1,10 +1,4 @@
 // SPDX-License-Identifier: MIT
-#include <hardware/timer.h>
-#include <pico/stdio.h>
-#include <pico/time.h>
-#include <sys/_timeval.h>
-#include <sys/time.h>
-
 #include <array>
 #include <atomic>
 #include <cerrno>
@@ -13,13 +7,19 @@
 #include <cstddef>
 #include <cstdint>
 #include <ctime>
-#include <pico_family/device_test.hpp>
-#include <pico_time/core/epoch.hpp>
-#include <pico_time/time_sync/time_sync.hpp>
 #include <string_view>
 #include <system_error>
 
+#include <hardware/timer.h>
+#include <pico/stdio.h>
+#include <pico/time.h>
+#include <pico_family/device_test.hpp>
+#include <sys/_timeval.h>
+#include <sys/time.h>
+
 #include "loopback.hpp"
+#include "pico_time/core/epoch.hpp"
+#include "pico_time/time_sync/time_sync.hpp"
 
 namespace {
 

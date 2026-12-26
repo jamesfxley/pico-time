@@ -2,18 +2,18 @@
 // Newlib hooks override the SDK clock. Portable arithmetic is in
 // wall_clock.hpp.
 
+#include <cerrno>
+#include <cstdint>
+#include <optional>
+#include <utility>
+
 #include <hardware/timer.h>
 #include <sys/time.h>
 
-#include <cerrno>
-#include <cstdint>
-#include <emb_util/result/result.hpp>
-#include <optional>
-#include <pico_time/ntp/ntp_error.hpp>
-#include <pico_time/time_sync/time_sync.hpp>
-#include <utility>
-
+#include "emb_util/result/result.hpp"
+#include "pico_time/ntp/ntp_error.hpp"
 #include "pico_time/pico_time.hpp"
+#include "pico_time/time_sync/time_sync.hpp"
 #include "wall_clock.hpp"
 
 static_assert(pico_time::VERSION_MAJOR == PICO_TIME_CMAKE_VERSION_MAJOR);

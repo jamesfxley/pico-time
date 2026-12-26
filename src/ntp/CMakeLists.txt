@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Host tests drive slot exhaustion and abandoned lookup release (AR-6).
 add_library(pico_time_ntp STATIC
     ntp_synchronizer.cpp

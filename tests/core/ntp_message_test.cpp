@@ -4,13 +4,14 @@
 
 #include "ntp_message.hpp"
 
-#include <gtest/gtest.h>
-
 #include <array>
 #include <cstddef>
 #include <cstdint>
-#include <pico_time/core/epoch.hpp>
 #include <span>
+
+#include <gtest/gtest.h>
+
+#include "pico_time/core/epoch.hpp"
 
 namespace {
 

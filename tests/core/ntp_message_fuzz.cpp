@@ -3,10 +3,10 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <pico_time/core/epoch.hpp>
 #include <span>
 
 #include "ntp_message.hpp"
+#include "pico_time/core/epoch.hpp"
 #include "wall_clock.hpp"
 
 // readability-identifier-naming: the libFuzzer runtime fixes this entry name.

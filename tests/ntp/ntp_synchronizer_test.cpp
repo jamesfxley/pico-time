@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Scripted retry, timeout and slot-release cases (NR-3, AR-2, AR-6, VR-8).
-#include <gtest/gtest.h>
+#include "pico_time/ntp/ntp_synchronizer.hpp"
 
 #include <array>
 #include <atomic>
@@ -8,13 +8,15 @@
 #include <cstddef>
 #include <cstdint>
 #include <mutex>
-#include <pico_time/ntp/ntp_error.hpp>
-#include <pico_time/ntp/ntp_synchronizer.hpp>
-#include <pico_time/ntp/ntp_transport.hpp>
-#include <pico_time/testing/fake_ntp_transport.hpp>
 #include <span>
 #include <thread>
 #include <vector>
+
+#include <gtest/gtest.h>
+
+#include "pico_time/ntp/ntp_error.hpp"
+#include "pico_time/ntp/ntp_transport.hpp"
+#include "pico_time/testing/fake_ntp_transport.hpp"
 
 namespace pico_time {
 namespace {

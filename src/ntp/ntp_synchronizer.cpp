@@ -1,17 +1,18 @@
 // SPDX-License-Identifier: MIT
 
+#include "pico_time/ntp/ntp_synchronizer.hpp"
+
 #include <algorithm>
 #include <array>
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
-#include <emb_util/result/result.hpp>
-#include <pico_time/ntp/ntp_error.hpp>
-#include <pico_time/ntp/ntp_synchronizer.hpp>
-#include <pico_time/ntp/ntp_transport.hpp>
 #include <span>
 
+#include "emb_util/result/result.hpp"
 #include "ntp_message.hpp"
+#include "pico_time/ntp/ntp_error.hpp"
+#include "pico_time/ntp/ntp_transport.hpp"
 
 namespace pico_time {
 namespace {

@@ -40,7 +40,7 @@ Wi-Fi must be connected first. The library neither connects nor waits for it.
 
 <!-- example: firmware/guide_synchronize -->
 ```cpp
-#include <pico_time/time_sync/time_sync.hpp>
+#include "pico_time/time_sync/time_sync.hpp"
 
 if (const auto synced = pico_time::synchronize_ntp(); !synced.ok()) {
     PICO_LOG_WARN << "no time yet: " << pico_time::describe(synced.error());

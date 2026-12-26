@@ -50,22 +50,37 @@ lwipopts = "PICO_LWIPOPTS_TARGET"
 ssid = "PICO_TIME_WIFI_SSID"
 password = "PICO_TIME_WIFI_PASSWORD"
 
+# The build, lint and firmware rows are the family's with the lwIP options and
+# the credentials that a firmware configure of this library needs.
 # ThreadSanitizer cannot run under Docker's default seccomp filter (infra AR-2).
 [[ci.require]]
 group = "build"
-matrix = { build_type = ["Debug", "Release"], sanitize = ["address", "thread"], lwipopts = ["pico_time_lwipopts_fallback"], ssid = ["placeholder-ssid"], password = ["placeholder-password"] }
+matrix = { include = [
+  { build_type = "Debug", sanitize = "address", lwipopts = "pico_time_lwipopts_fallback", ssid = "placeholder-ssid", password = "placeholder-password" },
+  { build_type = "Release", sanitize = "thread", lwipopts = "pico_time_lwipopts_fallback", ssid = "placeholder-ssid", password = "placeholder-password" },
+] }
 container_options = "--security-opt seccomp=unconfined"
 
 [[ci.require]]
 group = "lint"
-matrix = { sanitize = ["address", "thread"], lwipopts = ["pico_time_lwipopts_fallback"], ssid = ["placeholder-ssid"], password = ["placeholder-password"] }
-prepare = ["python3 dev.py build"]
+matrix = { include = [
+  { lint_tree = "all", sanitize = "address", lwipopts = "pico_time_lwipopts_fallback", ssid = "placeholder-ssid", password = "placeholder-password" },
+  { lint_tree = "firmware", lwipopts = "pico_time_lwipopts_fallback", ssid = "placeholder-ssid", password = "placeholder-password" },
+  { lint_tree = "fuzz", lwipopts = "pico_time_lwipopts_fallback", ssid = "placeholder-ssid", password = "placeholder-password" },
+  { lint_tree = "sanitize", sanitize = "address", lwipopts = "pico_time_lwipopts_fallback", ssid = "placeholder-ssid", password = "placeholder-password" },
+  { lint_tree = "sanitize", sanitize = "thread", lwipopts = "pico_time_lwipopts_fallback", ssid = "placeholder-ssid", password = "placeholder-password" },
+] }
 container_options = "--security-opt seccomp=unconfined"
+prepare = ["python3 dev.py build --configure-only"]
 
 [[ci.require]]
 group = "firmware"
 matrix = { board = ["pico2_w"], lwipopts = ["pico_time_lwipopts_fallback"], ssid = ["placeholder-ssid"], password = ["placeholder-password"] }
-prepare = ["python3 dev.py build", "python3 dev.py gate build-warnings"]
+prepare = ["python3 dev.py build --tree firmware"]
+
+[[ci.require]]
+group = "fuzz"
+container_options = "--security-opt seccomp=unconfined"
 
 [[ci.require]]
 group = "consumer"

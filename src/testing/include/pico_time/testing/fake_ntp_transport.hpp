@@ -4,10 +4,11 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
-#include <pico_time/ntp/ntp_transport.hpp>
 #include <span>
 #include <utility>
 #include <vector>
+
+#include "pico_time/ntp/ntp_transport.hpp"
 
 /// \file fake_ntp_transport.hpp
 /// A scripted INtpTransport for tests without a network.

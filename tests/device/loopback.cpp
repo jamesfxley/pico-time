@@ -26,6 +26,14 @@ LoopbackResult check_loopback_replies() {
 }
 #else
 
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cstddef>
+#include <cstdint>
+#include <span>
+#include <string_view>
+
 #include <hardware/timer.h>
 #include <lwip/dns.h>
 #include <lwip/err.h>
@@ -39,16 +47,9 @@ LoopbackResult check_loopback_replies() {
 #include <sys/_timeval.h>
 #include <sys/time.h>
 
-#include <algorithm>
-#include <array>
-#include <chrono>
-#include <cstddef>
-#include <cstdint>
-#include <emb_util/result/result.hpp>
-#include <pico_time/core/epoch.hpp>
-#include <pico_time/time_sync/time_sync.hpp>
-#include <span>
-#include <string_view>
+#include "emb_util/result/result.hpp"
+#include "pico_time/core/epoch.hpp"
+#include "pico_time/time_sync/time_sync.hpp"
 
 namespace {
 

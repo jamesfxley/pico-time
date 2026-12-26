@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # The umbrella include directory is shared with the module that installs it.
 set(PICO_TIME_PUBLIC_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/include)
 

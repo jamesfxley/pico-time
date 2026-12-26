@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # The installed fake serves downstream tests of NtpSynchronizer.
 add_library(pico_time_testing INTERFACE)
 add_library(pico_time::testing ALIAS pico_time_testing)
