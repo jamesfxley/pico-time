@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Document examples are extracted at configure time and compile without linking.
 # Linking time_sync would compile SDK and lwIP sources under strict flags.
 house_cxx_add_doc_examples(pico_time_firmware_doc_examples PACKAGE pico_time

@@ -3,11 +3,12 @@
 
 #include <chrono>
 #include <cstdint>
-#include <emb_util/result/result.hpp>
+
+#include "emb_util/result/result.hpp"
 // The window bounds apply_wall_clock_time is stated against.
-#include <pico_time/core/epoch.hpp>  // IWYU pragma: export
+#include "pico_time/core/epoch.hpp"  // IWYU pragma: export
 // The error this API reports.
-#include <pico_time/ntp/ntp_error.hpp>  // IWYU pragma: export
+#include "pico_time/ntp/ntp_error.hpp"  // IWYU pragma: export
 
 /// \file time_sync.hpp
 /// Wall-clock synchronisation with validated NTP replies (VR-1..VR-6).

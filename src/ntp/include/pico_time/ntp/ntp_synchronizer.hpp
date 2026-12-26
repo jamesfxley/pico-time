@@ -5,10 +5,11 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
-#include <emb_util/result/result.hpp>
-#include <pico_time/ntp/ntp_error.hpp>
-#include <pico_time/ntp/ntp_transport.hpp>
 #include <span>
+
+#include "emb_util/result/result.hpp"
+#include "pico_time/ntp/ntp_error.hpp"
+#include "pico_time/ntp/ntp_transport.hpp"
 
 /// \file ntp_synchronizer.hpp
 /// A transport-independent NTP attempt loop and slot pool (AR-6).

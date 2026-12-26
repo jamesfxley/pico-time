@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 house_cxx_add_module_test(pico_time ntp
     SOURCES
         ntp_synchronizer_test.cpp

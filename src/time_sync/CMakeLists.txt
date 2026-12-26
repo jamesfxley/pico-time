@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 add_library(pico_time_time_sync STATIC
     ntp_client.cpp
     lwip_ntp_transport.cpp

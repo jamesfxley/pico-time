@@ -1,9 +1,9 @@
 # Contributing
 
 Read the [pinned engineering standard](infra/house/standard/README.md), whose `EN-` IDs
-describe the common requirements. The [README](README.md) names the local gate,
-test and lint commands. Run them against the final change and report what they
-printed; an unavailable check is not a pass (EN-01.8).
+describe the common requirements. `python3 dev.py check` runs every offline gate
+that applies, and `--all` adds the online ones. Run it against the final change
+and report what it printed; an unavailable check is not a pass (EN-01.8).
 
 Initialise pinned dependencies with `git submodule update --init --recursive`.
 Develop on a branch and open a pull request; fork first if you lack write

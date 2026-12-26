@@ -17,19 +17,20 @@ extern "C" {
 #include <lwipopts.h>
 }
 
-#include <pico/cyw43_arch.h>
-#include <pico/rand.h>
-#include <pico/time.h>
-#include <pico/types.h>
-
 #include <algorithm>
 #include <array>
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
-#include <pico_time/ntp/ntp_transport.hpp>
 #include <span>
+
+#include <pico/cyw43_arch.h>
+#include <pico/rand.h>
+#include <pico/time.h>
+#include <pico/types.h>
+
+#include "pico_time/ntp/ntp_transport.hpp"
 
 namespace pico_time {
 namespace {

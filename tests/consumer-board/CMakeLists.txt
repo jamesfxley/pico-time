@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.26)
 include(${PICO_SDK_PATH}/external/pico_sdk_import.cmake)
 project(pico_time_consumer_board LANGUAGES C CXX ASM)

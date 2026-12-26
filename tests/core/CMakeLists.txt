@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 house_cxx_add_module_test(pico_time core
     SOURCES
         ntp_message_test.cpp
@@ -34,21 +35,17 @@ if(TARGET pico_time_ntp_message_fuzz)
     target_link_libraries(pico_time_ntp_message_fuzz PRIVATE emb_util::core)
 endif()
 
-# The default probe compiles. PROBE=1 fails with the nodiscard diagnostic
-# (AR-1). Neither object target needs the firmware definition at link time.
+# The probe compiles as written in every build. The refusal test builds it with
+# PROBE=1, which discards the result (AR-1). Neither needs the firmware
+# definition at link time.
 add_library(pico_time_refusal_probe OBJECT refusal_probe.cpp)
-add_library(pico_time_refuses_discarded_synchronized OBJECT EXCLUDE_FROM_ALL
-    refusal_probe.cpp)
-target_compile_definitions(pico_time_refuses_discarded_synchronized PRIVATE
-    PROBE=1)
-foreach(PICO_TIME_PROBE_TARGET pico_time_refusal_probe
-        pico_time_refuses_discarded_synchronized)
-    target_include_directories(${PICO_TIME_PROBE_TARGET} PRIVATE
-        ${PROJECT_SOURCE_DIR}/src/time_sync/include)
-    target_link_libraries(${PICO_TIME_PROBE_TARGET} PRIVATE
-        pico_time_strict pico_time::ntp)
-endforeach()
-add_test(NAME pico_time_refuses_discarded_synchronized
-    COMMAND ${CMAKE_COMMAND} -DBUILD_DIR=${CMAKE_BINARY_DIR}
-            -DTARGET=pico_time_refuses_discarded_synchronized "-DEXPECT=nodiscard"
-            -P ${PROJECT_SOURCE_DIR}/tests/expect_refusal.cmake)
+target_include_directories(pico_time_refusal_probe PRIVATE
+    ${PROJECT_SOURCE_DIR}/src/time_sync/include)
+target_link_libraries(pico_time_refusal_probe PRIVATE
+    pico_time_strict pico_time::ntp)
+house_cxx_add_refusal_test(pico_time_refuses_discarded_synchronized
+    PACKAGE pico_time SOURCE refusal_probe.cpp DEFINITIONS PROBE=1
+    LIBRARIES pico_time::ntp
+    EXPECT "nodiscard")
+target_include_directories(pico_time_refuses_discarded_synchronized PRIVATE
+    ${PROJECT_SOURCE_DIR}/src/time_sync/include)

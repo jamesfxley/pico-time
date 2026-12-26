@@ -4,13 +4,15 @@
 #include <chrono>
 #include <cstdint>
 
+#include "pico_time/ntp/ntp_error.hpp"
+#include "pico_time/ntp/ntp_synchronizer.hpp"
 #include "pico_time/pico_time.hpp"
+#include "pico_time/testing/fake_ntp_transport.hpp"
 
-static_assert(pico_time::VERSION_MAJOR == 0 && pico_time::VERSION_MINOR == 3);
-
-#include <pico_time/ntp/ntp_error.hpp>
-#include <pico_time/ntp/ntp_synchronizer.hpp>
-#include <pico_time/testing/fake_ntp_transport.hpp>
+static_assert(pico_time::VERSION_MAJOR == PICO_TIME_FOUND_VERSION_MAJOR &&
+                  pico_time::VERSION_MINOR == PICO_TIME_FOUND_VERSION_MINOR &&
+                  pico_time::VERSION_PATCH == PICO_TIME_FOUND_VERSION_PATCH,
+              "the installed headers are not of the package's version");
 
 // The validation window is part of the exported surface, not an internal.
 static_assert(pico_time::MAX_EPOCH_SECONDS > pico_time::MIN_EPOCH_SECONDS);

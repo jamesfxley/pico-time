@@ -7,8 +7,9 @@ The [README](../README.md) introduces the library; the
 
 ## Commands
 
-`python3 dev.py check` runs the local gates. `--ci` enforces declared CI
-allowances, `--list` lists gates, and `--all` adds online checks.
+`python3 dev.py check` runs every offline gate that applies. `--ci` enforces
+declared CI allowances, `--list` names the gates, and `--all` adds the online
+ones.
 Initialise recursive submodules first. The full workflow environment is:
 
 ```sh
@@ -29,9 +30,10 @@ selects the standalone fallback explicitly. Placeholder credentials retain the
 Wi-Fi connection path in the footprint image. Do not commit real credentials.
 
 `python3 dev.py build` clean-builds and tests enabled trees. `--tree host`,
-`--tree firmware` and `--tree fuzz` select one. Workflow lint preparation runs
-that build command. Firmware preparation also runs
-`python3 dev.py gate build-warnings`. Build matrices include Debug and Release.
+`--tree firmware` and `--tree fuzz` select one. The workflow configures the trees
+before it lints and builds the firmware tree before it checks budgets and
+symbols. Its two build jobs are Debug with AddressSanitizer and Release with
+ThreadSanitizer. A scheduled job runs the fuzzer for longer than `check` does.
 The `consumer` gate builds a relocated installed-package consumer and checks
 expected configuration failures. Firmware consumers are not run.
 

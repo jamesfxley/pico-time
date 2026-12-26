@@ -3,14 +3,15 @@
 
 #include "wall_clock.hpp"
 
-#include <gtest/gtest.h>
-
 #include <array>
 #include <atomic>
 #include <cstdint>
-#include <pico_time/core/epoch.hpp>
 #include <thread>
 #include <vector>
+
+#include <gtest/gtest.h>
+
+#include "pico_time/core/epoch.hpp"
 
 namespace {
 

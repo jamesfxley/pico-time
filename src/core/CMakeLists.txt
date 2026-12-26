@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Portable wire validation and clock publication build in both trees.
 add_library(pico_time_core STATIC
     ntp_message.cpp

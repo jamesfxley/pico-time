@@ -3,7 +3,8 @@
 
 #include <cstdint>
 #include <optional>
-#include <pico_time/core/epoch.hpp>
+
+#include "pico_time/core/epoch.hpp"
 
 namespace pico_time {
 namespace {

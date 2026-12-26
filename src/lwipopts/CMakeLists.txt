@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # The fallback is opt-in. docs/architecture.md owns the configuration rationale.
 add_library(pico_time_lwipopts_fallback INTERFACE)
 add_library(pico_time::lwipopts_fallback ALIAS pico_time_lwipopts_fallback)

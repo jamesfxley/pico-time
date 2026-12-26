@@ -5,8 +5,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
-#include <pico_time/core/epoch.hpp>
 #include <span>
+
+#include "pico_time/core/epoch.hpp"
 
 // RFC 4330 §5 item 4 discards LI 0, contradicting its §4 alarm value 3.
 // LI 0 through 2 are non-alarm values (RFC 5905 §7.3).

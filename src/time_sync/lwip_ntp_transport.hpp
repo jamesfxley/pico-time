@@ -6,8 +6,9 @@
 
 #include <chrono>
 #include <cstdint>
-#include <pico_time/ntp/ntp_transport.hpp>
 #include <span>
+
+#include "pico_time/ntp/ntp_transport.hpp"
 
 extern "C" {
 #include <lwip/udp.h>

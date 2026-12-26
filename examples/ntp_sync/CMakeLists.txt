@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # The image exercises clock and Wi-Fi behaviour that host tests cannot cover.
 
 # Pass Wi-Fi credentials at configure time, as described in README.md.

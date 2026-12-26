@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MIT
 // The linked POSIX setter must reach the validated library store (AR-4).
+#include <cerrno>
+
 #include <sys/time.h>
 
-#include <cerrno>
-#include <pico_time/time_sync/time_sync.hpp>
+#include "pico_time/time_sync/time_sync.hpp"
 
 int main() {
     // Reference the library clock as a firmware consumer does.

@@ -3,18 +3,18 @@
 // (FR-2, FR-7, NR-4). Host tests cover retries (NR-3).
 // Capture serial output before reset. All output occurs at boot.
 
+#include <array>
+#include <cstdint>
+#include <ctime>
+#include <string_view>
+
 #include <pico/cyw43_arch.h>
 #include <pico/stdio.h>
 #include <pico/time.h>
 
-#include <array>
-#include <cstdint>
-#include <ctime>
-#include <pico_time/time_sync/time_sync.hpp>
-#include <string_view>
-
 #include "pico_logging/logging/logging.hpp"
 #include "pico_time/pico_time.hpp"
+#include "pico_time/time_sync/time_sync.hpp"
 
 namespace {
 

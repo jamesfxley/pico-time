@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.26)
 
 include(cmake/pico_family_bootstrap.cmake)
@@ -28,12 +29,8 @@ house_cxx_declare_tests_option(PICO_TIME)
 house_cxx_declare_fuzzers_option(PICO_TIME)
 
 # Device-validation examples need the firmware tree.
-set(PICO_TIME_ENABLE_EXAMPLES_DEFAULT OFF)
-if(PROJECT_IS_TOP_LEVEL AND PICO_TIME_BUILD_FIRMWARE)
-    set(PICO_TIME_ENABLE_EXAMPLES_DEFAULT ON)
-endif()
-option(PICO_TIME_ENABLE_EXAMPLES "Build the firmware examples"
-    ${PICO_TIME_ENABLE_EXAMPLES_DEFAULT})
+pico_family_declare_examples_option(PICO_TIME)
+
 # Document probes are built only by this project's firmware configure.
 pico_family_declare_probe_option(PICO_TIME)
 
@@ -48,14 +45,14 @@ pico_family_propagate_install(PICO_TIME EMB_UTIL)
 # Both host and firmware NTP modules return emb_util::Result.
 pico_family_dependency(emb_util
     REPOSITORY https://github.com/jamesfxley/emb-util.git
-    REVISION 196bd9863c59d186e8c004070183df3ba548b642)
+    REVISION b950047e8ec6e2a2aebb04c59d82ff333abc47f6)
 pico_family_make_available(emb_util)
 
 # The portable modules do not depend on the logger.
 if(PICO_TIME_BUILD_FIRMWARE)
     pico_family_dependency(pico_logging
         REPOSITORY https://github.com/jamesfxley/pico-logging.git
-        REVISION 19cd71de9a07ed4262ec4a686ecc522ffeb7be95)
+        REVISION 529fc89678198d1c2e4c56a35c57c168f2e401f0)
     pico_family_make_available(pico_logging)
 endif()
 

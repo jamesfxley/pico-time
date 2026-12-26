@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 pico_family_add_device_test(pico_time_device_tests
     PACKAGE pico_time
     SOURCES main.cpp loopback.cpp

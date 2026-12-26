@@ -35,7 +35,7 @@ is no default.
 
 <!-- example: firmware/readme_synchronize -->
 ```cpp
-#include <pico_time/time_sync/time_sync.hpp>
+#include "pico_time/time_sync/time_sync.hpp"
 
 // After cyw43_arch initialisation and Wi-Fi connection:
 if (pico_time::synchronize_ntp().ok()) { /* wall clock has been set */ }
